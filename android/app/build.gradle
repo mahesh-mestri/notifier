@@ -2,7 +2,6 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
-apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: "com.google.firebase.crashlytics"
 
@@ -56,6 +55,9 @@ react {
 
     /* Autolinking */
     autolinkLibrariesWithApp()
+
+    debuggableVariants = ["devDebug", "productionDebug"]
+
 }
 
 /**
@@ -89,6 +91,21 @@ android {
         versionCode 1
         versionName "1.0"
     }
+
+    flavorDimensions "environment"
+
+    productFlavors {
+        dev {
+            dimension "environment"
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-dev"
+        }
+
+        production {
+            dimension "environment"
+        }
+    }
+    
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
