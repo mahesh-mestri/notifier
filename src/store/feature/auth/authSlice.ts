@@ -14,6 +14,7 @@ import { loginUser, signupUser } from '../../../services/auth/authService';
 import { authStorage } from '../../../services/storage/authStorage';
 import { getFcmToken } from '../../../services/firebase/messaging';
 import { syncFcmToken } from '../reminder/fcmSlice';
+import { CrashlyticsService } from '../../../services/firebase/crashlytics';
 
 const initialState: AuthState = {
   user: null,
@@ -35,7 +36,7 @@ export const login = createAsyncThunk<
       const authData = response.data;
 
       await authStorage.saveAccessToken(authData.accessToken);
-
+      await CrashlyticsService.setUser(authData.id);
       // 2. Fetch & sync FCM token without failing login if sync has an issue
       try {
         const fcmToken = await getFcmToken();
@@ -50,6 +51,12 @@ export const login = createAsyncThunk<
         if (__DEV__) {
           console.warn('[Auth] FCM token sync failed after login:', fcmError);
         }
+
+        CrashlyticsService.recordError(
+          fcmError instanceof Error
+            ? fcmError
+            : new Error(String(fcmError)),
+        );
       }
 
       return authData;
@@ -80,6 +87,7 @@ export const signup = createAsyncThunk<
       const authData = response.data;
 
       await authStorage.saveAccessToken(authData.accessToken);
+      await CrashlyticsService.setUser(authData.id);
 
       return authData;
     } catch (error: any) {

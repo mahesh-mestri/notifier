@@ -1,3 +1,4 @@
+
 import { memo, useCallback, useEffect, useState } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
@@ -10,6 +11,7 @@ import { hiddenHeaderOptions } from '../utils/navigationHeaderOptions';
 import { RootStackParamList } from './types/navigation.types';
 import { isOnboardingCompleted } from '../services/storage/onboardingStorage';
 import { authStorage } from '../services/storage/authStorage';
+import { CrashlyticsService } from '../services/firebase/crashlytics';
 
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
@@ -40,6 +42,8 @@ function RootNavigator() {
 
     const initializeApp = async () => {
       try {
+        CrashlyticsService.log('App initialization started');
+
         const [hasCompletedOnboarding, accessToken] = await Promise.all([
           isOnboardingCompleted(),
           authStorage.getAccessToken(),
@@ -49,16 +53,35 @@ function RootNavigator() {
           return;
         }
 
+        CrashlyticsService.log('Startup storage check completed');
+
         if (accessToken) {
+          CrashlyticsService.log('Existing authentication session detected');
           dispatch(setAuthenticated(accessToken));
+        } else {
+          CrashlyticsService.log('No existing authentication session');
         }
+
+        CrashlyticsService.log(
+          hasCompletedOnboarding
+            ? 'Onboarding already completed'
+            : 'Onboarding not completed',
+        );
 
         setStartup({
           isLoading: false,
           hasCompletedOnboarding,
         });
+
+        CrashlyticsService.log('App initialization completed');
       } catch (error) {
         console.error('App initialization failed:', error);
+
+        CrashlyticsService.recordError(
+          error instanceof Error
+            ? error
+            : new Error(String(error)),
+        );
 
         if (isMounted) {
           setStartup({
