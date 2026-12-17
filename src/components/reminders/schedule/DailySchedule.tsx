@@ -85,6 +85,7 @@ function DailySchedule({ value, onChange }: Props) {
     date: Date | null,
   ) => (
     <Pressable
+      testID={`daily-${field}-date-picker`}
       style={[
         styles.pickerContainer,
         {
@@ -111,6 +112,7 @@ function DailySchedule({ value, onChange }: Props) {
         />
 
         <Text
+          testID={`daily-${field}-date-value`}
           style={[
             styles.pickerText,
             { color: colors.text },
@@ -124,6 +126,7 @@ function DailySchedule({ value, onChange }: Props) {
 
   const renderTimePicker = () => (
     <Pressable
+      testID="daily-reminder-time-picker"
       style={[
         styles.pickerContainer,
         {

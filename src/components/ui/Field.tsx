@@ -3,13 +3,13 @@ import { StyleProp, StyleSheet, Switch, Text, View, ViewStyle } from "react-nati
 import { memo } from 'react'
 import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons";
 
-export function FieldError({ message }: { message?: string }) {
+export function FieldError({ message, testID }: { message?: string; testID?: string }) {
     const { colors } = useTheme();
 
     if (!message) return null;
 
     return (
-        <Text style={{ color: colors.notification, fontSize: 12, marginTop: 6 }}>
+        <Text testID={testID} style={{ color: colors.notification, fontSize: 12, marginTop: 6 }}>
             {message}
         </Text>
     );

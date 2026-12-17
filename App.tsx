@@ -9,6 +9,7 @@ import { didCrashOnPreviousExecution, getCrashlytics } from '@react-native-fireb
 import { getApp } from '@react-native-firebase/app';
 import { CrashlyticsService } from './src/services/firebase/crashlytics';
 import { useEffect } from 'react';
+import AppProviders from './src/providers/AppProviders';
 
 
 function App() {
@@ -36,6 +37,18 @@ function App() {
   return (
     <SafeAreaProvider style={styles.container}>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <AppProviders>
+        <RootNavigator />
+      </AppProviders>
+    </SafeAreaProvider>
+  );
+}
+
+
+export const AllProviders = () => {
+  return (
+    <SafeAreaProvider style={styles.container}>
+      <StatusBar barStyle={'dark-content'} />
       <StoreProvider>
         <NavigationProvider>
           <RootNavigator />

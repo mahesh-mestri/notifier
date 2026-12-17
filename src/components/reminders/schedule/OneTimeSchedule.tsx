@@ -45,6 +45,7 @@ function OneTimeSchedule({ value, onChange }: Props) {
     <View style={styles.row}>
       <FormSection title="Reminder Date" style={styles.w48}>
         <Pressable
+          testID="once-start-date-picker"
           onPress={() => handleOpenPicker('start')}
           style={[
             styles.picker,
@@ -60,7 +61,7 @@ function OneTimeSchedule({ value, onChange }: Props) {
             color={colors.primary}
           />
 
-          <Text style={[styles.m6, { color: colors.text }]}>
+          <Text testID="once-start-date-value" style={[styles.m6, { color: colors.text }]}>
             {format(value.startDate, 'dd MMM yyyy')}
           </Text>
         </Pressable>
@@ -68,6 +69,7 @@ function OneTimeSchedule({ value, onChange }: Props) {
 
       <FormSection title="Reminder Time" style={styles.w48}>
         <Pressable
+          testID="once-reminder-time-picker"
           onPress={() => handleOpenPicker('time')}
           style={[
             styles.picker,
@@ -83,7 +85,7 @@ function OneTimeSchedule({ value, onChange }: Props) {
             color={colors.primary}
           />
 
-          <Text style={[styles.m6, { color: colors.text }]}>
+          <Text testID="once-reminder-time-value" style={[styles.m6, { color: colors.text }]}>
             {format(value.reminderTime, 'hh:mm a')}
           </Text>
         </Pressable>

@@ -107,6 +107,7 @@ function IntervalSchedule({ value, onChange }: Props) {
     date: Date | null,
   ) => (
     <Pressable
+      testID={`interval-${field}-date-picker`}
       style={[
         styles.pickerContainer,
         {
@@ -133,6 +134,7 @@ function IntervalSchedule({ value, onChange }: Props) {
         />
 
         <Text
+          testID={`interval-${field}-date-value`}
           style={[
             styles.pickerText,
             { color: colors.text },
@@ -150,6 +152,7 @@ function IntervalSchedule({ value, onChange }: Props) {
     time: Date,
   ) => (
     <Pressable
+      testID={`interval-${field}-time-picker`}
       style={[
         styles.pickerContainer,
         {
@@ -220,6 +223,7 @@ function IntervalSchedule({ value, onChange }: Props) {
           ]}
         >
           <Pressable
+            testID="interval-decrement-button"
             onPress={() => handleIntervalChange(-1)}
             disabled={value.intervalValue <= 1}
             style={styles.counterButton}
@@ -237,6 +241,7 @@ function IntervalSchedule({ value, onChange }: Props) {
 
           <View style={styles.intervalValue}>
             <Text
+              testID="interval-value"
               style={[
                 styles.intervalNumber,
                 { color: colors.text },
@@ -246,6 +251,7 @@ function IntervalSchedule({ value, onChange }: Props) {
             </Text>
 
             <Text
+              testID="interval-unit-label"
               style={[
                 styles.intervalLabel,
                 { color: colors.text },
@@ -256,6 +262,7 @@ function IntervalSchedule({ value, onChange }: Props) {
           </View>
 
           <Pressable
+            testID="interval-increment-button"
             onPress={() => handleIntervalChange(1)}
             style={styles.counterButton}
           >
@@ -268,12 +275,13 @@ function IntervalSchedule({ value, onChange }: Props) {
         </View>
 
         <View style={styles.unitContainer}>
-          {(['minutes', 'hours'] as IntervalUnit[]).map(
+          {(['MINUTES', 'HOURS'] as IntervalUnit[]).map(
             unit => {
               const selected = value.intervalUnit === unit;
 
               return (
                 <Pressable
+                  testID={`interval-unit-${unit}`}
                   key={unit}
                   onPress={() => handleUnitChange(unit)}
                   style={[
@@ -294,7 +302,7 @@ function IntervalSchedule({ value, onChange }: Props) {
                       fontWeight: selected ? '600' : '400',
                     }}
                   >
-                    {unit === 'minutes' ? 'Minutes' : 'Hours'}
+                    {unit === 'MINUTES' ? 'MINUTES' : 'HOURS'}
                   </Text>
                 </Pressable>
               );

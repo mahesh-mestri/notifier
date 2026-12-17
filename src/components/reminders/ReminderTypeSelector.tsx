@@ -71,6 +71,7 @@ function scheduleTypeSelector({ value, onChange }: Props) {
 
           return (
             <Pressable
+              testID={`schedule-type-${item.value}`}
               key={item.value}
               onPress={() => onChange(item.value)}
               accessibilityRole="radio"

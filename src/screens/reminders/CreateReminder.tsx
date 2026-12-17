@@ -271,9 +271,10 @@ function CreateReminder() {
           value={form.title}
           onChangeText={handleTitleChange}
           maxLength={100}
+          testID="create-reminder-title-input"
         />
 
-        <FieldError message={errors.title} />
+        <FieldError message={errors.title} testID="create-reminder-title-error"/>
       </FormSection>
 
       {/* Description */}
@@ -288,9 +289,10 @@ function CreateReminder() {
           numberOfLines={4}
           maxLength={500}
           textAlignVertical="top"
+          testID="create-reminder-description-input"
         />
 
-        <FieldError message={errors.description} />
+        <FieldError message={errors.description} testID="create-reminder-description-error"/>
       </FormSection>
 
       {/* category */}
@@ -368,6 +370,7 @@ function CreateReminder() {
       <FieldError message={errors.schedule} />
 
       <Button
+        testID="create-reminder-button"
         onPress={_createReminder}
         loading={isSubmitting}
         disabled={isSubmitting}

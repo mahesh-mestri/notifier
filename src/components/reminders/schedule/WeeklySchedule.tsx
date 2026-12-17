@@ -109,6 +109,7 @@ function WeeklySchedule({ value, onChange }: Props) {
     date: Date | null,
   ) => (
     <Pressable
+      testID={`weekly-${field}-date-picker`}
       style={[
         styles.pickerContainer,
         {
@@ -135,6 +136,7 @@ function WeeklySchedule({ value, onChange }: Props) {
         />
 
         <Text
+          testID={`weekly-${field}-date-value`}
           style={[
             styles.pickerText,
             { color: colors.text },
@@ -148,6 +150,7 @@ function WeeklySchedule({ value, onChange }: Props) {
 
   const renderTimePicker = () => (
     <Pressable
+      testID="weekly-reminder-time-picker"
       style={[
         styles.pickerContainer,
         {
@@ -174,6 +177,7 @@ function WeeklySchedule({ value, onChange }: Props) {
         />
 
         <Text
+          testID="weekly-reminder-time-value"
           style={[
             styles.pickerText,
             { color: colors.text },
@@ -220,6 +224,7 @@ function WeeklySchedule({ value, onChange }: Props) {
 
             return (
               <Pressable
+                testID={`weekly-day-${day.value}`}
                 key={day.value}
                 onPress={() => handleWeekdayToggle(day.value)}
                 style={[

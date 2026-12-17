@@ -95,6 +95,7 @@ function MonthlySchedule({ value, onChange }: Props) {
     date: Date | null,
   ) => (
     <Pressable
+      testID={`monthly-${field}-date-picker`}
       style={[
         styles.pickerContainer,
         {
@@ -121,6 +122,7 @@ function MonthlySchedule({ value, onChange }: Props) {
         />
 
         <Text
+          testID={`monthly-${field}-date-value`}
           style={[
             styles.pickerText,
             { color: colors.text },
@@ -134,6 +136,7 @@ function MonthlySchedule({ value, onChange }: Props) {
 
   const renderTimePicker = () => (
     <Pressable
+      testID="monthly-reminder-time-picker"
       style={[
         styles.pickerContainer,
         {
@@ -160,6 +163,7 @@ function MonthlySchedule({ value, onChange }: Props) {
         />
 
         <Text
+          testID="monthly-reminder-time-value"
           style={[
             styles.pickerText,
             { color: colors.text },
@@ -208,6 +212,7 @@ function MonthlySchedule({ value, onChange }: Props) {
           ]}
         >
           <Pressable
+            testID="monthly-day-decrement-button"
             onPress={() => handleDayChange(-1)}
             disabled={value.dayOfMonth <= 1}
             style={styles.counterButton}
@@ -225,6 +230,7 @@ function MonthlySchedule({ value, onChange }: Props) {
 
           <View style={styles.dayValue}>
             <Text
+              testID="monthly-day-value"
               style={[
                 styles.dayNumber,
                 { color: colors.text },
@@ -244,6 +250,7 @@ function MonthlySchedule({ value, onChange }: Props) {
           </View>
 
           <Pressable
+            testID="monthly-day-increment-button"
             onPress={() => handleDayChange(1)}
             disabled={value.dayOfMonth >= 31}
             style={styles.counterButton}
@@ -261,6 +268,7 @@ function MonthlySchedule({ value, onChange }: Props) {
         </View>
 
         <Text
+          testID="monthly-helper-text"
           style={[
             styles.helperText,
             { color: colors.text },
